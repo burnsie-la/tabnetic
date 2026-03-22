@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <svg class="logo" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Horseshoe magnet arc (left) -->
+          <path d="M8,4 A8,8 0 0,0 8,20" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <!-- Top arm -->
+          <line x1="8" y1="4" x2="18" y2="4" stroke="currentColor" stroke-width="2.5"/>
+          <!-- Bottom arm -->
+          <line x1="8" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="2.5"/>
+          <!-- Silver tips -->
+          <line x1="15" y1="4" x2="19" y2="4" stroke="var(--accent-bright)" stroke-width="2.5"/>
+          <line x1="15" y1="20" x2="19" y2="20" stroke="var(--accent-bright)" stroke-width="2.5"/>
+          <!-- Attracted dots -->
+          <rect x="21" y="10" width="2" height="2" rx="0.5" fill="var(--accent-bright)" opacity="0.7"/>
+          <rect x="22" y="14" width="1.5" height="1.5" rx="0.5" fill="var(--accent-bright)" opacity="0.5"/>
+        </svg>
+        <h1>Tab Magnet</h1>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="merge" title="Merge">
+          <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 6h4l4 4-4 4H4M16 6h-4l-4 4 4 4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" data-view="groups" title="Groups">
+          <svg viewBox="0 0 20 20" width="16" height="16"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button class="nav-btn" data-view="history" title="Snapshots">
+          <svg viewBox="0 0 20 20" width="16" height="16"><polyline points="1 4 1 10 7 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Merge View -->
+    <section id="view-merge" class="view active">
+      <div class="merge-options">
+        <label class="toggle">
+          <input type="checkbox" id="opt-dedup" checked>
+          <span class="toggle-label">Remove duplicates</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="opt-group" checked>
+          <span class="toggle-label">Auto-group by domain</span>
+        </label>
+      </div>
+
+      <div id="window-list" class="window-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="merge-stats" id="merge-stats"></div>
+
+      <div class="actions">
+        <button id="btn-select-all" class="btn btn-ghost">Select all</button>
+        <button id="btn-merge" class="btn btn-primary" disabled>
+          <svg viewBox="0 0 20 20" width="14" height="14"><path d="M4 6h4l4 4-4 4H4M16 6h-4l-4 4 4 4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Merge here
+        </button>
+      </div>
+    </section>
+
+    <!-- Groups View -->
+    <section id="view-groups" class="view">
+      <div id="groups-list" class="groups-list">
+        <p class="empty-state">Merge some windows first to see tab groups here.</p>
+      </div>
+      <div class="actions" id="groups-actions" style="display:none">
+        <button id="btn-regroup" class="btn btn-ghost">Re-group by domain</button>
+      </div>
+    </section>
+
+    <!-- History View -->
+    <section id="view-history" class="view">
+      <div id="snapshot-list" class="snapshot-list">
+        <p class="empty-state">No snapshots yet. Merge some windows to create one automatically.</p>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Confirm modal (replaces broken confirm() in extension popups) -->
+    <div id="confirm-overlay" class="confirm-overlay">
+      <div class="confirm-box">
+        <p id="confirm-message" class="confirm-message"></p>
+        <div class="confirm-actions">
+          <button id="confirm-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+          <button id="confirm-ok" class="btn btn-primary btn-sm">Restore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
