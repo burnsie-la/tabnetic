@@ -1,0 +1,21 @@
+{
+  "manifest_version": 2,
+  "name": "Consolidate Tabs",
+  "version": "1.0",
+  "description": "Moves all tabs from every Firefox window into the current window, then closes the empty windows.",
+  "permissions": [
+    "tabs"
+  ],
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/consolidate-48.png"
+    },
+    "default_title": "Consolidate all tabs here"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "icons": {
+    "48": "icons/consolidate-48.png"
+  }
+}
