@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tabnetic",
   "version": "1.0.8",
-  "description": "Smart tab consolidation: pull all your tabs together, auto-group by domain, remove duplicates, snapshot your layout for undo, and split groups back out — with zero access to page content.",
+  "description": "Smart tab consolidation: pull all your tabs together, auto-group by domain, remove duplicates, snapshot your layout for undo, and split groups back out.",
   "permissions": [
     "tabs",
     "tabGroups",
@@ -28,7 +28,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "tabnetic@extension",
+      "id": "tabnetic@burnsie",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
