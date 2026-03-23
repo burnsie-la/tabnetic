@@ -1,6 +1,6 @@
-// ─── Tab Magnet: Background Service ───────────────────────────────────────────
+// ─── Tabnetic: Background Service ────────────────────────────────────────────
 
-const SNAPSHOT_KEY = "tabmagnet_snapshots";
+const SNAPSHOT_KEY = "tabnetic_snapshots";
 const MAX_SNAPSHOTS = 10;
 
 // ─── Utility: extract domain from URL ────────────────────────────────────────
@@ -140,7 +140,7 @@ async function restoreSnapshot(snapshotId) {
     try {
       newWin = await browser.windows.create({ url: safeUrl(firstTab.url) });
     } catch (err) {
-      console.warn("Tab Magnet: failed to create window during restore", err);
+      console.warn("Tabnetic: failed to create window during restore", err);
       continue;
     }
 
@@ -168,7 +168,7 @@ async function restoreSnapshot(snapshotId) {
               : undefined,
         });
       } catch (err) {
-        console.warn("Tab Magnet: failed to create tab during restore", err);
+        console.warn("Tabnetic: failed to create tab during restore", err);
       }
     }
   }
@@ -321,7 +321,7 @@ async function mergeWindows(targetWindowId, sourceWindowIds, options = {}) {
         index: -1,
       });
     } catch (err) {
-      console.error("Tab Magnet: move error", err);
+      console.error("Tabnetic: move error", err);
     }
   }
 
@@ -359,7 +359,7 @@ async function mergeWindows(targetWindowId, sourceWindowIds, options = {}) {
       await browser.storage.local.set({ [SNAPSHOT_KEY]: snapshots });
     }
   } catch (err) {
-    console.warn("Tab Magnet: failed to save post-merge tab state", err);
+    console.warn("Tabnetic: failed to save post-merge tab state", err);
   }
 
   return {
@@ -405,7 +405,7 @@ async function groupTabsByDomain(windowId) {
 
       groupsCreated++;
     } catch (err) {
-      console.warn(`Tab Magnet: could not group "${domain}"`, err);
+      console.warn(`Tabnetic: could not group "${domain}"`, err);
     }
   }
 
@@ -523,18 +523,18 @@ browser.runtime.onMessage.addListener((msg, sender) => {
 // restarts without duplicate-ID errors on every wake.
 browser.runtime.onInstalled.addListener(() => {
   browser.contextMenus.create({
-    id: "tabmagnet-split-group",
-    title: "Tab Magnet: Split this group to new window",
+    id: "tabnetic-split-group",
+    title: "Tabnetic: Split this group to new window",
     contexts: ["tab"],
   });
 });
 
 browser.contextMenus.onClicked.addListener(async (info, tab) => {
-  if (info.menuItemId === "tabmagnet-split-group" && tab) {
+  if (info.menuItemId === "tabnetic-split-group" && tab) {
     if (tab.groupId && tab.groupId !== -1) {
       await splitGroupToWindow(tab.groupId);
     }
   }
 });
 
-console.log("Tab Magnet: background loaded");
+console.log("Tabnetic: background loaded");

@@ -1,4 +1,4 @@
-// ─── Tab Magnet: Popup Controller ─────────────────────────────────────────────
+// ─── Tabnetic: Popup Controller ──────────────────────────────────────────────
 
 let currentWindowId = null;
 let windowData = [];

@@ -1,4 +1,4 @@
-# Tab Magnet
+# Tabnetic
 
 Smart tab consolidation for Firefox 140+. Pull all your tabs together, auto-group by domain, detect duplicates, snapshot & undo, and split groups back out — all with zero access to page content.
 
@@ -25,7 +25,7 @@ Smart tab consolidation for Firefox 140+. Pull all your tabs together, auto-grou
 
 ## Usage
 
-1. Click the **Tab Magnet** toolbar icon from whichever window you want to keep
+1. Click the **Tabnetic** toolbar icon from whichever window you want to keep
 2. In the **Merge** tab:
    - Check/uncheck windows to merge
    - Toggle duplicate removal and auto-grouping options

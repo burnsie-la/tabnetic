@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Tab Magnet",
+  "name": "Tabnetic",
   "version": "1.0.8",
   "description": "Smart tab consolidation: pull all your tabs together, auto-group by domain, remove duplicates, snapshot your layout for undo, and split groups back out — with zero access to page content.",
   "permissions": [
@@ -15,7 +15,7 @@
       "48": "icons/icon-48.png",
       "96": "icons/icon-96.png"
     },
-    "default_title": "Tab Magnet",
+    "default_title": "Tabnetic",
     "default_popup": "popup/popup.html",
     "default_area": "navbar"
   },
@@ -28,7 +28,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "tab-magnet@extension",
+      "id": "tabnetic@extension",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
