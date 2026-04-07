@@ -4,13 +4,14 @@ Smart tab consolidation for Firefox 140+. Pull all your tabs together, auto-grou
 
 ## Features
 
-- **Selective merge** — Preview all open windows and pick which ones to pull into the current window
-- **Auto-group by domain** — After merging, tabs are automatically organized into native Firefox tab groups (GitHub, YouTube, Docs, etc.) with color coding
-- **Duplicate detection** — Highlights duplicate tabs in the preview and optionally removes them during merge
-- **Snapshot & undo** — Every merge automatically saves a snapshot of your window layout; restore any previous layout with one click
-- **Split groups to windows** — Right-click any tab group to send it to its own window, or use the Groups panel
-- **Container-aware** — Preserves Firefox Multi-Account Container identity when merging tabs
-- **Minimal permissions** — Only requests `tabs`, `tabGroups`, `storage`, `contextMenus`, and `cookies`. No access to page content.
+- **Selective merge** - Preview all open windows and pick which ones to pull into the current window
+- **Auto-group by domain** - After merging, tabs are automatically organized into native Firefox tab groups (GitHub, YouTube, Docs, etc.) with color coding
+- **Duplicate detection** - Highlights duplicate tabs in the preview and optionally removes them during merge
+- **Snapshot & undo** - Every merge automatically saves a snapshot of your window layout; restore any previous layout with one click
+- **Split groups to windows** - Right-click any tab group to send it to its own window, or use the Groups panel
+- **Container-aware** - Preserves Firefox Multi-Account Container identity when merging tabs
+- **Minimal permissions** - Only requests `tabs`, `tabGroups`, `storage`, `contextMenus`, and `cookies`. No access to page content.
+- **No data collection or analytics** - No data is collected by this extension, and nothing is sent outside of your browser.
 
 ## Requirements
 
@@ -18,10 +19,7 @@ Smart tab consolidation for Firefox 140+. Pull all your tabs together, auto-grou
 
 ## Installation (Development)
 
-1. Unzip the extension files to a folder
-2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`
-3. Click **Load Temporary Add-on…**
-4. Select the `manifest.json` file
+Install it from [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/tabnetic/)
 
 ## Usage
 
